@@ -1,6 +1,8 @@
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 
@@ -97,3 +99,8 @@ def projects():
 def contact(message: ContactMessage):
     # Wire this endpoint to an email provider or database for a real inbox.
     return {"ok": True, "message": f"Thanks, {message.name}. Your note is ready to be sent."}
+
+
+frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
